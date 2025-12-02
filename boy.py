@@ -111,6 +111,7 @@ class Boy:
                 self.RUN: {event_stop: self.IDLE}
             }
         )
+        game_world.add_collision_pair('boy:ball', self, None)
 
 
     def update(self):

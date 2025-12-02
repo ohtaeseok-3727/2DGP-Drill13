@@ -3,6 +3,8 @@ import game_world
 import game_framework
 import random
 import common
+from game_world import add_collision_pair
+
 
 class Ball:
     image = None
@@ -13,6 +15,7 @@ class Ball:
         self.x = x
         self.y = y
         self.face_dir = face_dir
+        add_collision_pair('boy:ball', None, self)
 
     def draw(self):
         sx, sy = self.x - common.court.window_left, self.y - common.court.window_bottom
