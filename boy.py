@@ -52,7 +52,7 @@ class Idle:
 
     def draw(self):
         sx, sy = self.boy.x - common.court.window_left, self.boy.y - common.court.window_bottom
-        self.boy.font.draw(sx - 100, sy + 60, f'({self.boy.x:5.5}, {self.boy.y:5.5})', (255, 255, 0))
+        self.boy.font.draw(sx - 100, sy + 60, f'({self.boy.x:5.5}, {self.boy.y:5.5}, {self.boy.ball_count:})', (255, 255, 0))
         if self.boy.face_dir == 1:  # right
             self.boy.image.clip_draw(int(self.boy.frame) * 100, 300, 100, 100, sx, sy)
         else:  # face_dir == -1: # left
@@ -78,7 +78,7 @@ class Run:
 
     def draw(self):
         sx, sy = self.boy.x - common.court.window_left, self.boy.y - common.court.window_bottom
-        self.boy.font.draw(sx - 100, sy + 60, f'({self.boy.x:5.5}, {self.boy.y:5.5})', (255, 255, 0))
+        self.boy.font.draw(sx - 100, sy + 60, f'({self.boy.x:5.5}, {self.boy.y:5.5} {self.boy.ball_count:}) ', (255, 255, 0))
         if self.boy.xdir == 0: # 위 아래로 움직이는 경우
             if self.boy.face_dir == 1: # right
                 self.boy.image.clip_draw(int(self.boy.frame) * 100, 100, 100, 100, sx, sy)
@@ -101,6 +101,7 @@ class Boy:
         self.face_dir = 1
         self.xdir, self.ydir = 0, 0
         self.image = load_image('animation_sheet.png')
+        self.ball_count = 0
 
         self.IDLE = Idle(self)
         self.RUN = Run(self)
@@ -144,10 +145,14 @@ class Boy:
 
     def draw(self):
         self.state_machine.draw()
+        draw_rectangle(*self.get_bb())
 
-    # fill here
     def get_bb(self):
-        return self.x - 20, self.y - 50, self.x + 20, self.y + 50
+        sx, sy = self.x - common.court.window_left, self.y - common.court.window_bottom
+        return sx - 20, sy - 50, sx + 20, sy + 50
 
     def handle_collision(self, group, other):
+        if group == 'boy:ball':
+            self.ball_count += 1
+
         pass
