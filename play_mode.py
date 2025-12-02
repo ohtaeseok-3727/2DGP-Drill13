@@ -2,6 +2,7 @@ import random
 
 from pico2d import *
 import game_framework
+from ball import Ball
 
 
 import game_world
