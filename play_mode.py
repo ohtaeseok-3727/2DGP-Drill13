@@ -3,6 +3,7 @@ import random
 from pico2d import *
 import game_framework
 from ball import Ball
+import random
 
 
 import game_world
@@ -30,10 +31,8 @@ def init():
 
     common.boy = Boy()
     game_world.add_object(common.boy, 1)
-    common.ball = Ball()
-    for i in range(100):
-        game_world.add_object(common.ball, 1)
-
+    ball = [Ball(random.randint(50, 1750), random.randint(50, 850)) for _ in range(100)]
+    game_world.add_objects(ball, 1)
 
 def finish():
     game_world.clear()
