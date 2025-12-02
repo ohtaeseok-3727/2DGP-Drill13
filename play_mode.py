@@ -30,6 +30,9 @@ def init():
 
     common.boy = Boy()
     game_world.add_object(common.boy, 1)
+    common.ball = Ball()
+    for i in range(100):
+        game_world.add_object(common.ball, 1)
 
 
 def finish():
